@@ -1,0 +1,20 @@
+[Unit]
+Description=BCB100 Hashboard Slot Manager
+Before=mujina-miner.service
+After=local-fs.target systemd-udevd.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/hb-manager \
+    --config /etc/mujina/hardware.toml \
+    --port 8082
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hb-manager
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,87 @@
+# BCB100 (ii1-am2) Hardware Configuration
+# GPIO mappings derived from stm32mp157c-ii1-am2.dts
+#
+# STM32MP157 gpiochip numbering:
+#   gpiochip0=GPIOA  gpiochip1=GPIOB  gpiochip2=GPIOC  gpiochip3=GPIOD
+#   gpiochip4=GPIOE  gpiochip5=GPIOF  gpiochip6=GPIOG
+#
+# Verify on the board with: gpiodetect && gpioinfo gpiochipN
+
+[system]
+num_slots            = 4
+detect_poll_ms       = 500
+detect_debounce_count = 4
+reset_pulse_ms       = 200
+
+# ── Slot 0 — HB0 / CON7A ────────────────────────────────────────────────────
+# Serial:  USART3 → ttySTM1 → /dev/hb0
+# Detect:  PD4  (HB0_PLUG)
+# Reset:   PD10 (HB0_RESET, active-low)
+[[hashboard]]
+slot             = 0
+name             = "HB0"
+enabled          = true
+serial_port      = "/dev/hb0"
+serial_baud      = 115200
+detect_chip      = "gpiochip3"
+detect_line      = 4
+detect_active_low = false
+reset_chip       = "gpiochip3"
+reset_line       = 10
+reset_active_low = true
+
+# ── Slot 1 — HB1 / CON7B ────────────────────────────────────────────────────
+# Serial:  UART5  → ttySTM2 → /dev/hb1
+# Detect:  PG10 (HB1_PLUG)
+# Reset:   PF9  (HB1_RESET, active-low)
+[[hashboard]]
+slot             = 1
+name             = "HB1"
+enabled          = true
+serial_port      = "/dev/hb1"
+serial_baud      = 115200
+detect_chip      = "gpiochip6"
+detect_line      = 10
+detect_active_low = false
+reset_chip       = "gpiochip5"
+reset_line       = 9
+reset_active_low = true
+
+# ── Slot 2 — HB2 / CON7C ────────────────────────────────────────────────────
+# Serial:  UART7  → ttySTM3 → /dev/hb2
+# Detect:  PE10 (HB2_PLUG)
+# Reset:   PF8  (HB2_RESET, active-low)
+[[hashboard]]
+slot             = 2
+name             = "HB2"
+enabled          = true
+serial_port      = "/dev/hb2"
+serial_baud      = 115200
+detect_chip      = "gpiochip4"
+detect_line      = 10
+detect_active_low = false
+reset_chip       = "gpiochip5"
+reset_line       = 8
+reset_active_low = true
+
+# ── Slot 3 — HB3 / CON7D ────────────────────────────────────────────────────
+# Serial:  UART8  → ttySTM4 → /dev/hb3
+# Detect:  PE13 (HB3_PLUG)
+# Reset:   PE11 (HB3_RESET, active-low)
+[[hashboard]]
+slot             = 3
+name             = "HB3"
+enabled          = true
+serial_port      = "/dev/hb3"
+serial_baud      = 115200
+detect_chip      = "gpiochip4"
+detect_line      = 13
+detect_active_low = false
+reset_chip       = "gpiochip4"
+reset_line       = 11
+reset_active_low = true
+
+[i2c]
+# PSU I2C: i2c2 → /dev/i2c-1  (PD7=SCL, PG15=SDA)
+psu_bus  = 1
+psu_addr = "0x26"
