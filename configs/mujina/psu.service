@@ -1,0 +1,21 @@
+[Unit]
+Description=BCB100 PSU Controller API
+After=network.target
+Before=mujina-miner.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/psu-ctrl \
+    --bus 1 \
+    --addr 0x26 \
+    --port 8081
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=psu-ctrl
+
+[Install]
+WantedBy=multi-user.target

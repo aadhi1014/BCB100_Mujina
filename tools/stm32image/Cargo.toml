@@ -1,0 +1,11 @@
+[package]
+name = "stm32image"
+version = "0.1.0"
+edition = "2021"
+description = "Build STM32MP1 .stm32 boot images from raw binaries"
+
+[[bin]]
+name = "stm32image"
+path = "src/main.rs"
+
+[dependencies]

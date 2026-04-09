@@ -1,0 +1,24 @@
+# Build artifacts
+/output/
+*.img
+*.img.sha256
+*.o
+*.a
+*.elf
+*.bin.tmp
+
+# Rust build dirs (tools)
+tools/*/target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# WSL temp
+*.log

@@ -1,0 +1,16 @@
+[package]
+name = "hb-manager"
+version = "0.1.0"
+edition = "2021"
+description = "BCB100 Hashboard GPIO Manager — detect + reset + REST API"
+
+[[bin]]
+name = "hb-manager"
+path = "src/main.rs"
+
+[dependencies]
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+toml        = "0.8"
+tiny_http   = "0.12"
+gpio-cdev   = "0.6"
