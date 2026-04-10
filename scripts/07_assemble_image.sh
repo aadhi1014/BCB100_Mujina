@@ -15,8 +15,8 @@
 #   0x00304400   64MB     boot        FAT32    Kernel uImage + DTB
 #   0x04304400   ~3.7GB   rootfs      ext4     Debian rootfs + Mujina
 #
-# Runtime memory map (BCB100 – 256MB DDR):
-#   0xC0000000 – 0xCFFFFFFF  →  256 MB DDR (STM32MP157)
+# Runtime memory map (BCB100 – 128MB DDR):
+#   0xC0000000 – 0xCFFFFFFF  →  128 MB DDR (STM32MP157)
 #
 # Usage (requires root):
 #   source ~/.bcb100_env
@@ -187,17 +187,17 @@ cp -v "${KERNEL_BIN}" "${BOOT_MNT}/uImage"
 cp -v "${DTB_BIN}"    "${BOOT_MNT}/bcb100.dtb"
 
 # U-Boot boot script
-# BCB100 has 256MB RAM. STM32MP157 DRAM starts at 0xC0000000.
+# BCB100 has 128MB RAM. STM32MP157 DRAM starts at 0xC0000000.
 # With 256MB: 0xC0000000 – 0xCFFFFFFF
 # Load addresses chosen to avoid kernel/dtb overlap.
 cat > "${BOOT_MNT}/boot.cmd" << 'BOOTSCRIPT'
 # BCB100 U-Boot boot script
-# Board: STM32MP157C + 256MB DDR
+# Board: STM32MP157C + 128MB DDR
 # Loads kernel + DTB from FAT partition (p4), boots Debian rootfs (p5)
 
 setenv bootargs "console=ttySTM0,115200 root=/dev/mmcblk0p5 rootfstype=ext4 rw rootwait quiet"
 
-# Load addresses (256MB DDR: 0xC0000000 – 0xCFFFFFFF)
+# Load addresses (128MB DDR: 0xC0000000 – 0xCFFFFFFF)
 setenv loadaddr  0xC2000000
 setenv dtb_addr  0xC8000000
 

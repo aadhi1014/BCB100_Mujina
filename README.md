@@ -11,7 +11,7 @@ written in **Rust**.
 | Component    | Details                                              |
 |--------------|------------------------------------------------------|
 | SoC          | STM32MP157CAB3 — 2× ARM Cortex-A7 @ 650 MHz + M4   |
-| RAM          | 256 MB DDR3                                          |
+| RAM          | 128 MB DDR3                                          |
 | Storage      | 4 GB eMMC (Alliance Memory)                          |
 | Ethernet     | Microchip 10/100 PHY                                 |
 | USB          | USB OTG (hashboard communication + DFU flashing)    |

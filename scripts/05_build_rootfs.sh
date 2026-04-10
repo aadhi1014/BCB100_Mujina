@@ -105,7 +105,7 @@ iface eth0 inet dhcp
     metric 100
 EOF
 
-# fstab — BCB100 has 256MB RAM; keep tmpfs sizes conservative
+# fstab — BCB100 has 128MB RAM; keep tmpfs sizes conservative
 cat > "${ROOTFS_DIR}/etc/fstab" << EOF
 # <file system>  <mount point>  <type>    <options>                   <dump>  <pass>
 /dev/mmcblk0p5   /              ext4      errors=remount-ro           0       1
@@ -300,7 +300,7 @@ chroot "${ROOTFS_DIR}" systemctl enable mujina-miner.service 2>/dev/null || true
 cat > "${ROOTFS_DIR}/etc/mujina/miner.toml" << 'TOMLEOF'
 # ============================================================
 # Mujina Miner Configuration - BCB100 Custom OS
-# Hardware: STM32MP157C  |  256MB DDR  |  4GB eMMC
+# Hardware: STM32MP157C  |  128MB DDR  |  4GB eMMC
 # 4x Hashboard connectors (HB0-HB3): Serial + Detect GPIO + Reset GPIO
 # ============================================================
 # Docs: https://github.com/256foundation/mujina
